@@ -1,0 +1,18 @@
+{
+  "alias": "雪仓确认一份",
+  "icon": "mdi:paw",
+  "mode": "single",
+  "sequence": [
+    {
+      "action": "hassio.app_stdin",
+      "data": {
+        "app": "local_hiigge_pi2501",
+        "input": {
+          "op": "confirm_meal",
+          "issued": "{{ as_timestamp(now()) | int }}",
+          "nonce": "{{ state_attr('sensor.hiigge_sync','meal_key') or 'no-request' }}"
+        }
+      }
+    }
+  ]
+}

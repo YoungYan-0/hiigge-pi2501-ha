@@ -1,0 +1,300 @@
+{
+  "sensor": [
+    {
+      "default_entity_id": "sensor.hiigge_battery",
+      "unique_id": "hiigge_pi2501_battery",
+      "name": "雪仓电量",
+      "icon": "mdi:battery",
+      "device_class": "battery",
+      "unit_of_measurement": "%",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'battery') }}"
+    },
+    {
+      "default_entity_id": "sensor.hiigge_bowl_weight",
+      "unique_id": "hiigge_pi2501_bowl_weight",
+      "name": "雪仓碗内粮重",
+      "icon": "mdi:bowl-mix-outline",
+      "device_class": "weight",
+      "unit_of_measurement": "g",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'bowl_weight') }}"
+    },
+    {
+      "default_entity_id": "sensor.hiigge_next_meal",
+      "unique_id": "hiigge_pi2501_next_meal",
+      "name": "雪仓下一餐",
+      "icon": "mdi:clock-outline",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'next_meal') }}"
+    },
+    {
+      "default_entity_id": "sensor.hiigge_schedule_text",
+      "unique_id": "hiigge_pi2501_schedule_text",
+      "name": "雪仓喂食计划",
+      "icon": "mdi:calendar-clock",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'schedule_text') }}"
+    },
+    {
+      "default_entity_id": "sensor.hiigge_firmware",
+      "unique_id": "hiigge_pi2501_firmware",
+      "name": "雪仓固件版本",
+      "icon": "mdi:chip",
+      "availability": "{{ state_attr('sensor.hiigge_sync', 'firmware') is not none }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'firmware') }}"
+    },
+    {
+      "default_entity_id": "sensor.hiigge_reported",
+      "unique_id": "hiigge_pi2501_reported",
+      "name": "雪仓上次上报",
+      "icon": "mdi:cloud-clock-outline",
+      "device_class": "timestamp",
+      "availability": "{{ state_attr('sensor.hiigge_sync', 'reported') is not none }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'reported') }}"
+    },
+    {
+      "default_entity_id": "sensor.hiigge_fetched",
+      "unique_id": "hiigge_pi2501_fetched",
+      "name": "雪仓上次同步",
+      "icon": "mdi:sync",
+      "device_class": "timestamp",
+      "availability": "{{ state_attr('sensor.hiigge_sync', 'fetched') is not none }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'fetched') }}"
+    },
+    {
+      "default_entity_id": "sensor.hiigge_single_weight",
+      "unique_id": "hiigge_pi2501_single_weight",
+      "name": "雪仓设定单份重量",
+      "icon": "mdi:scale",
+      "device_class": "weight",
+      "unit_of_measurement": "g",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'single_weight') }}"
+    },
+    {
+      "default_entity_id": "sensor.hiigge_meal_notify_hours",
+      "unique_id": "hiigge_pi2501_meal_notify_hours",
+      "name": "雪仓加餐提醒间隔",
+      "icon": "mdi:clock-alert-outline",
+      "device_class": "duration",
+      "unit_of_measurement": "h",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'meal_notify_hours') }}"
+    },
+    {
+      "default_entity_id": "sensor.hiigge_stack_weight",
+      "unique_id": "hiigge_pi2501_stack_weight",
+      "name": "雪仓堆积阈值",
+      "icon": "mdi:scale",
+      "device_class": "weight",
+      "unit_of_measurement": "g",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'stack_weight') }}"
+    },
+    {
+      "name": "雪仓加餐状态",
+      "unique_id": "hiigge_pi2501_meal_status",
+      "default_entity_id": "sensor.hiigge_meal_status",
+      "icon": "mdi:paw",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'meal_status') }}",
+      "availability": "{{ is_state('binary_sensor.hiigge_sync_ok','on') }}"
+    }
+  ],
+  "binary_sensor": [
+    {
+      "default_entity_id": "binary_sensor.hiigge_grain_block",
+      "unique_id": "hiigge_pi2501_grain_block",
+      "name": "雪仓卡粮",
+      "icon": "mdi:alert-circle-outline",
+      "device_class": "problem",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'grain_block') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_grain_lack",
+      "unique_id": "hiigge_pi2501_grain_lack",
+      "name": "雪仓缺粮",
+      "icon": "mdi:grain",
+      "device_class": "problem",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'grain_lack') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_bowl_issue",
+      "unique_id": "hiigge_pi2501_bowl_issue",
+      "name": "雪仓食盆异常",
+      "icon": "mdi:bowl-outline",
+      "device_class": "problem",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'bowl_issue') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_bowl_missing",
+      "unique_id": "hiigge_pi2501_bowl_missing",
+      "name": "雪仓食盆未放置",
+      "icon": "mdi:bowl-outline",
+      "device_class": "problem",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'bowl_missing') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_bowl_abnormal",
+      "unique_id": "hiigge_pi2501_bowl_abnormal",
+      "name": "雪仓食盆摆放异常",
+      "icon": "mdi:alert-circle-outline",
+      "device_class": "problem",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'bowl_abnormal') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_scale_failure",
+      "unique_id": "hiigge_pi2501_scale_failure",
+      "name": "雪仓称重故障",
+      "icon": "mdi:scale",
+      "device_class": "problem",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'scale_failure') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_bowl_overload",
+      "unique_id": "hiigge_pi2501_bowl_overload",
+      "name": "雪仓食盆过载",
+      "icon": "mdi:scale-unbalanced",
+      "device_class": "problem",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'bowl_overload') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_bowl_stacking",
+      "unique_id": "hiigge_pi2501_bowl_stacking",
+      "name": "雪仓食盆堆积",
+      "icon": "mdi:bowl-mix",
+      "device_class": "problem",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'bowl_stacking') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_drying_expired",
+      "unique_id": "hiigge_pi2501_drying_expired",
+      "name": "雪仓干燥盒到期",
+      "icon": "mdi:water-off-outline",
+      "device_class": "problem",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'drying_expired') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_child_lock",
+      "unique_id": "hiigge_pi2501_child_lock",
+      "name": "雪仓童锁",
+      "icon": "mdi:lock-outline",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'child_lock') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_charging",
+      "unique_id": "hiigge_pi2501_charging",
+      "name": "雪仓充电中",
+      "icon": "mdi:battery-charging",
+      "device_class": "battery_charging",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'charging') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_meal_notify",
+      "unique_id": "hiigge_pi2501_meal_notify",
+      "name": "雪仓加餐提醒",
+      "icon": "mdi:bell-ring-outline",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'meal_notify') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_schedule_enabled",
+      "unique_id": "hiigge_pi2501_schedule_enabled",
+      "name": "雪仓定时喂食",
+      "icon": "mdi:calendar-check",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'schedule_enabled') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_grain_compensation",
+      "unique_id": "hiigge_pi2501_grain_compensation",
+      "name": "雪仓出粮补偿",
+      "icon": "mdi:weight-gram",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'grain_compensation') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_anti_stacking",
+      "unique_id": "hiigge_pi2501_anti_stacking",
+      "name": "雪仓食盆防堆积",
+      "icon": "mdi:bowl-mix-outline",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'anti_stacking') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_quiet_mode",
+      "unique_id": "hiigge_pi2501_quiet_mode",
+      "name": "雪仓指示灯勿扰状态",
+      "icon": "mdi:led-off",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'quiet_mode') }}"
+    },
+    {
+      "default_entity_id": "binary_sensor.hiigge_sync_ok",
+      "unique_id": "hiigge_pi2501_sync_ok",
+      "name": "雪仓数据同步",
+      "icon": "mdi:cloud-check-outline",
+      "device_class": "connectivity",
+      "state": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}"
+    },
+    {
+      "name": "雪仓缺粮报警",
+      "unique_id": "hiigge_pi2501_homekit_lack",
+      "default_entity_id": "binary_sensor.hiigge_homekit_lack",
+      "device_class": "opening",
+      "availability": "{{ states('binary_sensor.hiigge_grain_lack') in ['on', 'off'] }}",
+      "state": "{{ is_state('binary_sensor.hiigge_grain_lack','on') }}"
+    },
+    {
+      "name": "雪仓卡粮报警",
+      "unique_id": "hiigge_pi2501_homekit_block",
+      "default_entity_id": "binary_sensor.hiigge_homekit_block",
+      "device_class": "opening",
+      "availability": "{{ states('binary_sensor.hiigge_grain_block') in ['on', 'off'] }}",
+      "state": "{{ is_state('binary_sensor.hiigge_grain_block','on') }}"
+    }
+  ],
+  "switch": [
+    {
+      "default_entity_id": "switch.hiigge_alerts",
+      "unique_id": "hiigge_pi2501_alerts",
+      "name": "雪仓异常提醒",
+      "icon": "mdi:bell-alert-outline",
+      "availability": "{{ is_state('sensor.hiigge_sync', 'ok') and -60 < as_timestamp(now()) - as_timestamp(state_attr('sensor.hiigge_sync', 'seen'),0) < 720 }}",
+      "state": "{{ state_attr('sensor.hiigge_sync', 'alerts') }}",
+      "turn_on": [
+        {
+          "action": "hassio.app_stdin",
+          "data": {
+            "app": "local_hiigge_pi2501",
+            "input": {
+              "op": "alerts_on"
+            }
+          }
+        }
+      ],
+      "turn_off": [
+        {
+          "action": "hassio.app_stdin",
+          "data": {
+            "app": "local_hiigge_pi2501",
+            "input": {
+              "op": "alerts_off"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

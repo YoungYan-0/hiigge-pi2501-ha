@@ -1,0 +1,17 @@
+{
+  "alias": "刷新雪仓",
+  "icon": "mdi:refresh",
+  "description": "读取雪仓最近的状态，不改变设备设置。",
+  "mode": "single",
+  "sequence": [
+    {
+      "action": "hassio.app_stdin",
+      "data": {
+        "app": "local_hiigge_pi2501",
+        "input": {
+          "op": "refresh"
+        }
+      }
+    }
+  ]
+}

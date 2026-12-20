@@ -1,0 +1,17 @@
+{
+  "alias": "雪仓申请加餐",
+  "icon": "mdi:paw",
+  "mode": "single",
+  "sequence": [
+    {
+      "action": "hassio.app_stdin",
+      "data": {
+        "app": "local_hiigge_pi2501",
+        "input": {
+          "op": "request_meal",
+          "issued": "{{ as_timestamp(now()) | int }}"
+        }
+      }
+    }
+  ]
+}

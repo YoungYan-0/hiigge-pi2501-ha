@@ -1,0 +1,91 @@
+{
+  "triggers": [
+    {
+      "trigger": "webhook",
+      "webhook_id": "REPLACE_IN_HA",
+      "allowed_methods": [
+        "POST"
+      ],
+      "local_only": true
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "template",
+      "value_template": "{{ trigger.json is defined and trigger.json.get('sync') in ['ok','request_rejected','profile_error','network_error'] }}"
+    }
+  ],
+  "actions": [
+    {
+      "choose": [
+        {
+          "conditions": "{{ trigger.json.get('alerts') == true and trigger.json.get('warnings','') != '' and (trigger.json.get('warnings') != state_attr('sensor.hiigge_sync', 'warnings') or state_attr('sensor.hiigge_sync', 'alerts') != true) }}",
+          "sequence": [
+            {
+              "action": "persistent_notification.create",
+              "data": {
+                "title": "Hiigge 雪仓提醒",
+                "message": "设备最近一次上报的异常为{{ trigger.json.get('warnings') }}。请核对雪仓。",
+                "notification_id": "hiigge_pi2501_warning"
+              }
+            }
+          ]
+        },
+        {
+          "conditions": "{{ (trigger.json.get('alerts') == false or (trigger.json.get('checked') == true and trigger.json.get('warnings','') == '')) and state_attr('sensor.hiigge_sync', 'warnings') not in [none, ''] }}",
+          "sequence": [
+            {
+              "action": "persistent_notification.dismiss",
+              "data": {
+                "notification_id": "hiigge_pi2501_warning"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sensor": [
+    {
+      "default_entity_id": "sensor.hiigge_sync",
+      "unique_id": "hiigge_pi2501_sync",
+      "name": "雪仓云端读取",
+      "icon": "mdi:cloud-sync",
+      "state": "{{ trigger.json.get('sync', 'unknown') }}",
+      "attributes": {
+        "battery": "{{ trigger.json.get('battery') }}",
+        "bowl_weight": "{{ trigger.json.get('bowl_weight') }}",
+        "next_meal": "{{ trigger.json.get('next_meal') }}",
+        "schedule_text": "{{ trigger.json.get('schedule_text') }}",
+        "firmware": "{{ trigger.json.get('firmware') }}",
+        "reported": "{{ trigger.json.get('reported') }}",
+        "fetched": "{{ trigger.json.get('fetched') }}",
+        "single_weight": "{{ trigger.json.get('single_weight') }}",
+        "meal_notify_hours": "{{ trigger.json.get('meal_notify_hours') }}",
+        "stack_weight": "{{ trigger.json.get('stack_weight') }}",
+        "grain_block": "{{ trigger.json.get('grain_block') }}",
+        "grain_lack": "{{ trigger.json.get('grain_lack') }}",
+        "bowl_issue": "{{ trigger.json.get('bowl_issue') }}",
+        "bowl_missing": "{{ trigger.json.get('bowl_missing') }}",
+        "bowl_abnormal": "{{ trigger.json.get('bowl_abnormal') }}",
+        "scale_failure": "{{ trigger.json.get('scale_failure') }}",
+        "bowl_overload": "{{ trigger.json.get('bowl_overload') }}",
+        "bowl_stacking": "{{ trigger.json.get('bowl_stacking') }}",
+        "drying_expired": "{{ trigger.json.get('drying_expired') }}",
+        "child_lock": "{{ trigger.json.get('child_lock') }}",
+        "charging": "{{ trigger.json.get('charging') }}",
+        "meal_notify": "{{ trigger.json.get('meal_notify') }}",
+        "schedule_enabled": "{{ trigger.json.get('schedule_enabled') }}",
+        "grain_compensation": "{{ trigger.json.get('grain_compensation') }}",
+        "anti_stacking": "{{ trigger.json.get('anti_stacking') }}",
+        "quiet_mode": "{{ trigger.json.get('quiet_mode') }}",
+        "seen": "{{ trigger.json.get('seen') }}",
+        "alerts": "{{ trigger.json.get('alerts') }}",
+        "warnings": "{{ trigger.json.get('warnings') }}",
+        "checked": "{{ trigger.json.get('checked') }}",
+        "meal_status": "{{ trigger.json.get('meal_status') }}",
+        "meal_key": "{{ trigger.json.get('meal_key') }}"
+      }
+    }
+  ]
+}
