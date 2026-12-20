@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.env*
+*.log
+*.zip
+*.lock
+grant.json
+session.json
+secrets.yaml
+options.json
+last-*.json
+*.private.*
+/build/
+/private/
+/app/snow/vendor/api.py
