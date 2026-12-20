@@ -1,0 +1,29 @@
+# Merge the entries into an existing bridge, or create a new one.
+homekit:
+- name: Hiigge Bridge
+  filter:
+    include_entities:
+    - switch.hiigge_alerts
+    - script.hiigge_refresh
+    - binary_sensor.hiigge_homekit_lack
+    - binary_sensor.hiigge_homekit_block
+    - script.hiigge_request_meal
+    - script.hiigge_confirm_meal
+    - script.hiigge_cancel_meal
+  entity_config:
+    switch.hiigge_alerts:
+      name: 雪仓异常提醒
+      linked_battery_sensor: sensor.hiigge_battery
+      linked_battery_charging_sensor: binary_sensor.hiigge_charging
+    script.hiigge_refresh:
+      name: 刷新雪仓
+    binary_sensor.hiigge_homekit_lack:
+      name: 雪仓缺粮报警
+    binary_sensor.hiigge_homekit_block:
+      name: 雪仓卡粮报警
+    script.hiigge_request_meal:
+      name: 雪仓申请加餐
+    script.hiigge_confirm_meal:
+      name: 雪仓确认一份
+    script.hiigge_cancel_meal:
+      name: 雪仓取消加餐
