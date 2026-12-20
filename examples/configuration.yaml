@@ -1,0 +1,10 @@
+# Merge into existing lists/maps. Avoid duplicate top-level keys.
+template:
+  - !include hiigge_snapshot.yaml
+  - !include hiigge_entities.yaml
+
+script:
+  hiigge_refresh: !include hiigge_refresh.yaml
+  hiigge_request_meal: !include hiigge_request_meal.yaml
+  hiigge_confirm_meal: !include hiigge_confirm_meal.yaml
+  hiigge_cancel_meal: !include hiigge_cancel_meal.yaml
