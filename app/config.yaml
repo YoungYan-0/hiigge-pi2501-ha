@@ -1,0 +1,14 @@
+name: Hiigge 雪仓
+slug: hiigge_pi2501
+version: "1.2.0"
+description: 国区 PI2501 的餐碗、电池、告警及喂食计划。发起加餐后须单独确认，超时自动取消。
+arch: [aarch64]
+startup: application
+boot: auto
+init: false
+stdin: true
+homeassistant_api: false
+hassio_api: false
+host_network: false
+options: {}
+schema: {}
