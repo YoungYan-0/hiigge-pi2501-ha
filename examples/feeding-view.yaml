@@ -1,0 +1,349 @@
+{
+  "title": "喂食",
+  "path": "feeding",
+  "type": "sections",
+  "max_columns": 2,
+  "sections": [
+    {
+      "type": "grid",
+      "cards": [
+        {
+          "type": "heading",
+          "heading": "Hiigge 雪仓",
+          "icon": "mdi:paw",
+          "heading_style": "title"
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.hiigge_bowl_weight",
+          "name": "碗内粮重",
+          "icon": "mdi:bowl-mix-outline",
+          "tap_action": {
+            "action": "more-info"
+          },
+          "icon_tap_action": {
+            "action": "more-info"
+          },
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.hiigge_battery",
+          "name": "电量",
+          "icon": "mdi:battery-outline",
+          "tap_action": {
+            "action": "more-info"
+          },
+          "icon_tap_action": {
+            "action": "more-info"
+          },
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.hiigge_next_meal",
+          "name": "下一餐",
+          "icon": "mdi:clock-outline",
+          "tap_action": {
+            "action": "more-info"
+          },
+          "icon_tap_action": {
+            "action": "more-info"
+          },
+          "grid_options": {
+            "columns": 12,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.hiigge_schedule_text",
+          "name": "定时喂食计划",
+          "icon": "mdi:calendar-clock",
+          "tap_action": {
+            "action": "more-info"
+          },
+          "icon_tap_action": {
+            "action": "more-info"
+          },
+          "grid_options": {
+            "columns": 12,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.hiigge_reported",
+          "name": "上次上报",
+          "icon": "mdi:history",
+          "tap_action": {
+            "action": "more-info"
+          },
+          "icon_tap_action": {
+            "action": "more-info"
+          },
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          },
+          "state_content": "state",
+          "time_format": "relative"
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.hiigge_fetched",
+          "name": "最近同步",
+          "icon": "mdi:sync",
+          "tap_action": {
+            "action": "more-info"
+          },
+          "icon_tap_action": {
+            "action": "more-info"
+          },
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          },
+          "state_content": "state",
+          "time_format": "relative"
+        },
+        {
+          "type": "button",
+          "entity": "script.hiigge_refresh",
+          "name": "刷新雪仓",
+          "icon": "mdi:refresh",
+          "color": "orange",
+          "icon_height": "34px",
+          "show_state": false,
+          "tap_action": {
+            "action": "perform-action",
+            "perform_action": "script.turn_on",
+            "target": {
+              "entity_id": "script.hiigge_refresh"
+            }
+          },
+          "hold_action": {
+            "action": "none"
+          },
+          "double_tap_action": {
+            "action": "none"
+          },
+          "grid_options": {
+            "columns": 12,
+            "rows": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "cards": [
+        {
+          "type": "heading",
+          "heading": "手动加餐",
+          "icon": "mdi:silverware-fork-knife",
+          "heading_style": "title"
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.hiigge_meal_status",
+          "name": "加餐状态",
+          "icon": "mdi:paw",
+          "grid_options": {
+            "columns": 12,
+            "rows": 1
+          }
+        },
+        {
+          "type": "button",
+          "name": "申请加餐",
+          "entity": "script.hiigge_request_meal",
+          "icon": "mdi:bowl-mix-outline",
+          "icon_height": "30px",
+          "show_state": false,
+          "tap_action": {
+            "action": "perform-action",
+            "perform_action": "script.turn_on",
+            "target": {
+              "entity_id": "script.hiigge_request_meal"
+            }
+          },
+          "hold_action": {
+            "action": "none"
+          },
+          "double_tap_action": {
+            "action": "none"
+          },
+          "grid_options": {
+            "columns": 4,
+            "rows": 2
+          }
+        },
+        {
+          "type": "button",
+          "name": "确认一份",
+          "entity": "script.hiigge_confirm_meal",
+          "icon": "mdi:check-circle-outline",
+          "icon_height": "30px",
+          "show_state": false,
+          "tap_action": {
+            "action": "perform-action",
+            "perform_action": "script.turn_on",
+            "target": {
+              "entity_id": "script.hiigge_confirm_meal"
+            },
+            "confirmation": {
+              "title": "确认加餐一份？",
+              "text": "将向雪仓发送一次加餐指令，原定时餐照常执行。",
+              "confirm_text": "确认加一份",
+              "dismiss_text": "返回"
+            }
+          },
+          "hold_action": {
+            "action": "none"
+          },
+          "double_tap_action": {
+            "action": "none"
+          },
+          "grid_options": {
+            "columns": 4,
+            "rows": 2
+          }
+        },
+        {
+          "type": "button",
+          "name": "取消申请",
+          "entity": "script.hiigge_cancel_meal",
+          "icon": "mdi:close-circle-outline",
+          "icon_height": "30px",
+          "show_state": false,
+          "tap_action": {
+            "action": "perform-action",
+            "perform_action": "script.turn_on",
+            "target": {
+              "entity_id": "script.hiigge_cancel_meal"
+            }
+          },
+          "hold_action": {
+            "action": "none"
+          },
+          "double_tap_action": {
+            "action": "none"
+          },
+          "grid_options": {
+            "columns": 4,
+            "rows": 2
+          }
+        },
+        {
+          "type": "heading",
+          "heading": "设备状态",
+          "icon": "mdi:bell-outline",
+          "heading_style": "title"
+        },
+        {
+          "type": "tile",
+          "entity": "binary_sensor.hiigge_grain_lack",
+          "name": "缺粮检测",
+          "icon": "mdi:grain",
+          "tap_action": {
+            "action": "more-info"
+          },
+          "icon_tap_action": {
+            "action": "more-info"
+          },
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "binary_sensor.hiigge_grain_block",
+          "name": "卡粮检测",
+          "icon": "mdi:alert-circle-outline",
+          "tap_action": {
+            "action": "more-info"
+          },
+          "icon_tap_action": {
+            "action": "more-info"
+          },
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "binary_sensor.hiigge_bowl_issue",
+          "name": "食盆检测",
+          "icon": "mdi:bowl-outline",
+          "tap_action": {
+            "action": "more-info"
+          },
+          "icon_tap_action": {
+            "action": "more-info"
+          },
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "binary_sensor.hiigge_drying_expired",
+          "name": "干燥盒到期",
+          "icon": "mdi:water-off-outline",
+          "tap_action": {
+            "action": "more-info"
+          },
+          "icon_tap_action": {
+            "action": "more-info"
+          },
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "binary_sensor.hiigge_child_lock",
+          "name": "童锁",
+          "icon": "mdi:lock-outline",
+          "tap_action": {
+            "action": "more-info"
+          },
+          "icon_tap_action": {
+            "action": "more-info"
+          },
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "switch.hiigge_alerts",
+          "name": "HA 异常提醒",
+          "icon": "mdi:bell-alert-outline",
+          "tap_action": {
+            "action": "more-info"
+          },
+          "icon_tap_action": {
+            "action": "more-info"
+          },
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        }
+      ]
+    }
+  ]
+}
